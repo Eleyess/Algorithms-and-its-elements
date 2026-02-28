@@ -1,0 +1,58 @@
+ALGORITHM sentence_length
+VAR
+    phrase: STRING
+    cpt_car, cpt_word, cpt_vowel: INTEGER
+
+BEGIN
+    // initialization
+    cpt_car := 0
+    cpt_word := 0
+    cpt_vowel := 0
+
+    // input: sentence ending with a period (read)
+    Write("Give me the sentence to analyze:")
+    Read(phrase)
+
+    // ---------------------- Processing -------------------
+
+    // get the first character
+    currentChar := phrase[0]
+
+    // while we have not reached '.'
+    WHILE (currentChar <> '.') DO
+
+        // increase character counter
+        cpt_car := cpt_car + 1
+
+        // if space => word separator
+        IF (currentChar = ' ') THEN
+            cpt_word := cpt_word + 1
+        END_IF
+
+        // compare current character with vowels
+        IF (currentChar = 'a' OR currentChar = 'A' OR
+            currentChar = 'e' OR currentChar = 'E' OR
+            currentChar = 'i' OR currentChar = 'I' OR
+            currentChar = 'u' OR currentChar = 'U' OR
+            currentChar = 'o' OR currentChar = 'O') THEN
+
+            cpt_vowel := cpt_vowel + 1
+        END_IF
+
+        // move to next character
+        currentChar := phrase[cpt_car]
+
+    END_WHILE
+
+    // once '.' is reached
+    // special case
+    cpt_car := cpt_car + 1     // to count the final '.'
+    cpt_word := cpt_word + 1   // 4 spaces => 5 words
+
+    // ---------------------- Output -------------------
+
+    Write("The number of characters in this sentence is ", cpt_car)
+    Write("The number of words in this sentence is ", cpt_word)
+    Write("The number of vowels in this sentence is ", cpt_vowel)
+
+END
